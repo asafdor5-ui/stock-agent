@@ -2,24 +2,25 @@ name: Stock Agent Daily Run
 
 on:
   schedule:
-    - cron: '0 13 * * *' # רץ כל יום בשעה 13:00 UTC (15:00 שעון ישראל)
-  workflow_dispatch: # מאפשר להריץ ידנית לבדיקה
+    - cron: '0 13 * * *' # 15:00 שעון ישראל
+  workflow_dispatch: # הרצה ידנית
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
 
       - name: Set up Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v4
         with:
-          python-version: '3.9'
+          python-version: '3.12' # הגרסה הכי חדשה שתומכת ב-pandas-ta
 
       - name: Install dependencies
         run: |
-          pip install yfinance pandas-ta requests
+          python -m pip install --upgrade pip
+          pip install yfinance requests pandas-ta
 
       - name: Run script
         run: python bot.py
